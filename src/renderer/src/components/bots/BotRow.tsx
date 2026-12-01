@@ -27,7 +27,7 @@ import { revealBotUpNext } from './bot-up-next-reveal'
 import { setBotPurpose } from './bot-purpose-cache'
 import { botSidebarEntryKey } from './bot-sidebar-entry-keys'
 
-type BotRowFold = {
+export type BotRowFold = {
   folded: boolean
   total: number
   counts: BotWorkspaceLiveCounts
@@ -184,7 +184,7 @@ function BotRowHostIcon({ label }: { label: string }): React.JSX.Element {
   )
 }
 
-function BotRowFoldToggle({
+export function BotRowFoldToggle({
   botName,
   fold,
   working

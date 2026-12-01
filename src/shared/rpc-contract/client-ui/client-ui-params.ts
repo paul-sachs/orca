@@ -24,6 +24,7 @@ import { ClientUiWorkspaceFilterFields } from './client-ui-workspace-filter-fiel
 import { TaskResumeState } from './task-resume-state-params'
 import { WorkspaceCleanup } from '../workspace-cleanup/workspace-cleanup-ui-params'
 import { omitUndefinedValues, tolerateUnknownValues } from './ui-update-value-tolerance-params'
+import { BotSidebarViewParams } from './bot-sidebar-view-params'
 
 export const NullableString = lazyZodSchema(() => z.string().nullable())
 
@@ -150,13 +151,7 @@ export const UiUpdateFields = lazyZodSchema(() =>
       agentsHideAutomationGeneratedWorkspaces: z.boolean().optional(),
       agentsHideCliCreatedWorkspaces: z.boolean().optional(),
       hideBotCreatedWorkspaces: z.boolean().optional(),
-      botSidebarView: z
-        .object({
-          sortBy: z.enum(['manual', 'smart', 'recent', 'name']),
-          hidePausedBots: z.boolean(),
-          hideSleepingWorkers: z.boolean()
-        })
-        .optional(),
+      botSidebarView: BotSidebarViewParams.optional(),
       botChatFolds: z.record(z.string(), z.enum(['open', 'folded'])).optional(),
       agentsShowChildAgents: z.boolean().optional(),
       agentsCompactMode: z.boolean().optional(),

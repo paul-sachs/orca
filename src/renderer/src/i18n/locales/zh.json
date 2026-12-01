@@ -29923,6 +29923,7 @@
       "hidePaused": "隐藏已暂停的 bots",
       "hideSleepingWorkers": "隐藏休眠的工作者",
       "hideSleepingWorkersAria": "隐藏没有任何内容在运行的 bot 工作者工作区",
+      "nestInGroups": "在群组下显示 bot",
       "allHidden": "所有 bots 均已暂停并隐藏"
     },
     "lookSteps": {

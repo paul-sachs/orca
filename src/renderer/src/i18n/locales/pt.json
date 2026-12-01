@@ -31537,6 +31537,7 @@
       "hidePaused": "Ocultar bots pausados",
       "hideSleepingWorkers": "Ocultar workers inativos",
       "hideSleepingWorkersAria": "Ocultar os espaços de trabalho de workers de um bot que não têm nada em execução",
+      "nestInGroups": "Mostrar bots dentro dos seus grupos",
       "allHidden": "Todos os bots estão pausados e ocultos."
     },
     "handToBot": {

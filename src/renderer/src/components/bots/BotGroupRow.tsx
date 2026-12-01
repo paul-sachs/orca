@@ -23,6 +23,7 @@ import { BotSidebarRow } from './BotSidebarRow'
 import { botErrorMessage } from './bot-presentation'
 import { botGroupFaces } from '../../../../shared/bots/bot-group-face-layout'
 import { BotGroupFaces } from './BotGroupFaces'
+import { BotRowFoldToggle, type BotRowFold } from './BotRow'
 
 const createBotGroupStatusSelector = () =>
   createAgentStatusEpochSelector((state: AppState, group: Pick<BotGroup, 'members' | 'threads'>) =>
@@ -38,7 +39,8 @@ export function BotGroupRow({
   onOpen,
   onManageMembers,
   onDelete,
-  dragHandle = false
+  dragHandle = false,
+  fold = null
 }: {
   group: BotGroup
   home: FolderWorkspace
@@ -49,6 +51,8 @@ export function BotGroupRow({
   onManageMembers: () => void
   onDelete: () => void
   dragHandle?: boolean
+  /** With bots nested under groups: folds the member rows; folded, it shows the members' most urgent status. */
+  fold?: BotRowFold | null
 }): React.JSX.Element {
   const t = useTranslate()
   const workspaceId = folderWorkspaceKey(home.id)
@@ -77,6 +81,12 @@ export function BotGroupRow({
       isUnread={home.isUnread}
       isActive={isActive}
       dragHandle={dragHandle}
+      expanded={fold ? !fold.folded : undefined}
+      trailing={
+        fold ? (
+          <BotRowFoldToggle botName={group.name} fold={fold} working={status === 'working'} />
+        ) : null
+      }
       onOpen={() => {
         void openBotGroup(group)
           .then(onOpen)

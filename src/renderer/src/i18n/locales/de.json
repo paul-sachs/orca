@@ -28329,6 +28329,7 @@
       "hidePaused": "Pausierte Bots ausblenden",
       "hideSleepingWorkers": "Ruhende Worker ausblenden",
       "hideSleepingWorkersAria": "Worker-Arbeitsbereiche eines Bots ausblenden, in denen nichts läuft",
+      "nestInGroups": "Bots unter ihren Gruppen anzeigen",
       "allHidden": "Alle Bots sind pausiert und ausgeblendet."
     },
     "new": {

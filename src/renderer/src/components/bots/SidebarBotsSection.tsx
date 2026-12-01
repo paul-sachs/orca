@@ -19,10 +19,20 @@ import {
   folderWorkspaceKey,
   getActiveSidebarWorkspaceId
 } from '../../../../shared/workspace/identity/workspace-scope'
-import { botGroupMemberBots } from '../../../../shared/bots/bot-sidebar-entries'
-import { getHostKeyedBotSidebarEntries } from './bot-sidebar-entry-keys'
+import {
+  botGroupMemberBots,
+  flatBotSidebarRows,
+  nestBotSidebarEntries
+} from '../../../../shared/bots/bot-sidebar-entries'
+import { botSidebarEntryKey, getHostKeyedBotSidebarEntries } from './bot-sidebar-entry-keys'
 import { readBotHostState } from '@/lib/bot-catalog-snapshot'
-import { BotSidebarDragFrame, BotSidebarEntry, type BotSidebarEntryDrag } from './BotSidebarEntry'
+import {
+  BOT_WORKSPACE_LINE_INDENT,
+  BotSidebarDragFrame,
+  BotSidebarEntry,
+  type BotSidebarEntryDrag
+} from './BotSidebarEntry'
+import { botGroupFoldKey, countMemberStatuses } from './bot-group-nesting'
 import { BotGroupRow } from './BotGroupRow'
 import { useBotGroupDelete } from './use-bot-group-delete'
 import { findBotGroupRoom, type BotGroup } from '../../../../shared/bots/bot-group'
@@ -106,8 +116,10 @@ export function SidebarBotsSection({
   // unfolded header, so a search always starts unfolded.
   const search = useBotSidebarSearch({ listRef, savedEntries, onOpenBot })
   const searchOpen = search.open
-  // Only the saved order can be dragged, as for workspaces.
-  const draggable = useAppStore((s) => s.botSidebarView.sortBy === 'manual') && !searchOpen
+  const nestInGroups = useAppStore((s) => s.botSidebarView.nestBotsInGroups === true)
+  // Only the saved, flat order can be dragged, as for workspaces.
+  const draggable =
+    useAppStore((s) => s.botSidebarView.sortBy === 'manual') && !searchOpen && !nestInGroups
   const rows = useMemo(
     () => entries.flatMap((entry) => (entry.kind === 'bot' ? [entry] : [])),
     [entries]
@@ -124,6 +136,18 @@ export function SidebarBotsSection({
   const collapseAll = useBotCollapseAll(entries, savedEntries)
   const facts = useBotPreviewFacts(rows, homeWorkersByHostIdentity)
   const preview = summarizeBotPreview(facts)
+  const collapsedGroups = useAppStore((s) => s.collapsedGroups)
+  const listEntries = useMemo(
+    () =>
+      nestInGroups
+        ? nestBotSidebarEntries(entries, (id) => collapsedGroups.has(botGroupFoldKey(id)))
+        : flatBotSidebarRows(entries),
+    [nestInGroups, entries, collapsedGroups]
+  )
+  const factsByKey = useMemo(
+    () => new Map(facts.map((fact) => [botSidebarEntryKey(fact.bot), fact])),
+    [facts]
+  )
   // Bots reorder through the project-group header drag: one root bucket, each bot's order saved on its host.
   const botIdsByBucket = useMemo(
     () => new Map([[ROOT_PROJECT_GROUP_HEADER_BUCKET, entries.map(({ id }) => id)]]),
@@ -297,7 +321,7 @@ export function SidebarBotsSection({
             ) : collapsed ? null : (
               <>
                 <BotSidebarVirtualRows
-                  entries={entries}
+                  entries={listEntries}
                   draggingId={drag.state.draggingGroupId}
                   revealId={pendingRenameKey ?? reveal.request?.target.entryKey}
                   renderEntry={(entry, index) => {
@@ -321,8 +345,29 @@ export function SidebarBotsSection({
                           onManageMembers={() => setEditingGroup(entry.group)}
                           onDelete={() => void deleteGroup(entry.group)}
                           dragHandle={draggable}
+                          fold={
+                            entry.members.length > 0
+                              ? {
+                                  folded: collapsedGroups.has(botGroupFoldKey(entry.id)),
+                                  total: entry.members.length,
+                                  counts: countMemberStatuses(
+                                    entry.members.map(({ id }) => factsByKey.get(id))
+                                  ),
+                                  onToggle: () => toggleCollapsedGroup(botGroupFoldKey(entry.id))
+                                }
+                              : null
+                          }
                         />
                       </BotSidebarDragFrame>
+                    ) : entry.groupId ? (
+                      <div style={{ marginLeft: BOT_WORKSPACE_LINE_INDENT }}>
+                        <BotSidebarEntry
+                          bot={entry.bot}
+                          home={entry.home}
+                          isActive={activeWorkspaceId === folderWorkspaceKey(entry.home.id)}
+                          onOpen={onOpenBot}
+                        />
+                      </div>
                     ) : (
                       <BotSidebarEntry
                         bot={entry.bot}

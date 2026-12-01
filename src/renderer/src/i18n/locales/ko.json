@@ -28827,6 +28827,7 @@
       "hidePaused": "일시 중지된 봇 숨기기",
       "hideSleepingWorkers": "절전 중인 워커 숨기기",
       "hideSleepingWorkersAria": "실행 중인 작업이 없는 봇의 워커 워크스페이스 숨기기",
+      "nestInGroups": "봇을 그룹 아래에 표시",
       "allHidden": "모든 봇이 일시 중지되어 숨겨졌습니다."
     },
     "new": {

@@ -30874,6 +30874,7 @@
       "hidePaused": "Duraklatılan botları gizle",
       "hideSleepingWorkers": "Uykudaki alt ajanları gizle",
       "hideSleepingWorkersAria": "Botun alt ajanlarına ait çalışma alanlarında çalışan bir işlem yoksa bu alanları gizle",
+      "nestInGroups": "Botları gruplarının altında göster",
       "allHidden": "Tüm botlar duraklatılmış ve gizlenmiş."
     },
     "toolApp": {

@@ -28142,6 +28142,7 @@
       "hidePaused": "一時停止中のボットを隠す",
       "hideSleepingWorkers": "スリープ中のワーカーを隠す",
       "hideSleepingWorkersAria": "ボットのワーカーワークスペースのうち、何も実行していないものを非表示にする",
+      "nestInGroups": "ボットをグループの下に表示",
       "allHidden": "すべてのボットが一時停止中のため非表示です。"
     },
     "new": {

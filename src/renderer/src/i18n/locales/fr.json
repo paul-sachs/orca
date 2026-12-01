@@ -28684,6 +28684,7 @@
       "hidePaused": "Masquer les bots en pause",
       "hideSleepingWorkers": "Masquer les workers en veille",
       "hideSleepingWorkersAria": "Masquer les espaces de travail de workers d’un bot dans lesquels rien ne s’exécute",
+      "nestInGroups": "Afficher les bots sous leurs groupes",
       "allHidden": "Tous les bots sont en pause et masqués.",
       "activeFilters_many": "Options des bots ({{count}} filtres actifs)"
     },

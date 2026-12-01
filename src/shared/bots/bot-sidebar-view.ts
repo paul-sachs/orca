@@ -20,12 +20,16 @@ export type BotSidebarView = {
   hidePausedBots: boolean
   /** A bot's worker lines with nothing running drop off, as the projects' Hide sleeping. */
   hideSleepingWorkers: boolean
+  /** Each group lists its member bots under it, and a bot in a group leaves the top level. Optional:
+   *  options saved or relayed before it existed read as off. */
+  nestBotsInGroups?: boolean
 }
 
 export const DEFAULT_BOT_SIDEBAR_VIEW: BotSidebarView = {
   sortBy: 'manual',
   hidePausedBots: false,
-  hideSleepingWorkers: false
+  hideSleepingWorkers: false,
+  nestBotsInGroups: false
 }
 
 /** Saved or relayed options, any missing or unknown field at its default. */
@@ -36,7 +40,8 @@ export function normalizeBotSidebarView(value: unknown): BotSidebarView {
   return {
     sortBy: sortBy ?? DEFAULT_BOT_SIDEBAR_VIEW.sortBy,
     hidePausedBots: saved.hidePausedBots === true,
-    hideSleepingWorkers: saved.hideSleepingWorkers === true
+    hideSleepingWorkers: saved.hideSleepingWorkers === true,
+    nestBotsInGroups: saved.nestBotsInGroups === true
   }
 }
 
