@@ -28,6 +28,10 @@ export function liftSidebarFiltersHidingWorktree(wt: Worktree): void {
   if (state.sidebarBody === 'agents') {
     return
   }
+  // The Bots view hides every workspace; All shows this one without taking the bots away.
+  if (state.sidebarSectionView === 'bots') {
+    state.setSidebarSectionView('all')
+  }
   revealRepoInProjectFilter(state, wt.repoId)
   if (state.hideAutomationGeneratedWorkspaces && isAutomationGeneratedWorkspace(wt)) {
     state.setHideAutomationGeneratedWorkspaces(false)

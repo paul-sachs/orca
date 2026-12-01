@@ -130,6 +130,7 @@ export const UI_STATE_GLOBAL_FIELDS = [
   'workspaceBoardColumnWidth',
   'sidebarBotsHeight',
   'sidebarProjectsFirst',
+  'sidebarSectionView',
   'syncTaskStatusFromWorkspaceBoard',
   'statusBarItems',
   'statusBarVisible',

@@ -24390,6 +24390,10 @@
     "botsSplit": {
       "resize": "봇 및 프로젝트 영역 크기 조정"
     },
+    "sectionView": {
+      "all": "전체",
+      "label": "사이드바 보기"
+    },
     "projectsSection": {
       "collapse": "{{title}} 축소",
       "expand": "{{title}} 확장"
@@ -26646,6 +26650,7 @@
       "3e3a2d18d4": "플로팅 워크스페이스 패널 최대화",
       "746ff0c872": "플로팅 워크스페이스 패널 최소화",
       "437260810f": "절전 중인 워크스페이스 표시 전환",
+      "sidebarSectionViewCycle": "사이드바 보기 전환",
       "3acf4e9eb1": "설정 검색",
       "5c1a9f83e0": "플러그인 열기",
       "da4e681113": "검색 표시",

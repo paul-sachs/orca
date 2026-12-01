@@ -5,6 +5,23 @@ const WINDOWS_LINUX_TOGGLE_BINDINGS = ['Mod+Shift+F11', 'Mod+Shift+J']
 
 export const KEYBINDING_DEFINITION_CORE_4: readonly KeybindingDefinition[] = [
   {
+    id: 'sidebar.sectionView.cycle',
+    title: 'Switch Sidebar View',
+    group: 'Global',
+    scope: 'global',
+    searchKeywords: [
+      'shortcut',
+      'sidebar',
+      'view',
+      'bots',
+      'workspaces',
+      'projects',
+      'show',
+      'hide'
+    ],
+    defaultBindings: platformBindings([])
+  },
+  {
     id: 'terminal.focusPreviousPane',
     title: 'Focus previous pane',
     group: 'Terminal Panes',

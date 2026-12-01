@@ -13,6 +13,7 @@ import { TooltipProvider } from '@/components/ui/tooltip'
 import { useSidebarResize } from '@/hooks/useSidebarResize'
 import SidebarHeader from './chrome/SidebarHeader'
 import SidebarNav from './chrome/SidebarNav'
+import { SidebarSectionViewSwitcher } from './chrome/SidebarSectionViewSwitcher'
 import { setSidebarLiveWidth } from './chrome/sidebar-live-width'
 import SetupScriptPromptCard from './setup-script-prompts/SetupScriptPromptCard'
 import WorktreeList from './worktree-list/listing/WorktreeList'
@@ -201,17 +202,30 @@ function Sidebar({
   const drawerCoversSeam =
     workspaceBoardRenderedOpen || (showAgentDashboard && agentDashboardDrawerOpen)
 
-  useWorkspaceRevealBodyRedirect(sidebarOpen && sidebarBody === 'agents')
+  // The view picks Bots or Projects only while both could show; Activity and bots-off keep today's layout.
+  const sectionViewApplies = sidebarBody !== 'agents' && botsEnabled
+  const sectionView = useAppStore((s) => (sectionViewApplies ? s.sidebarSectionView : 'all'))
+  useWorkspaceRevealBodyRedirect(
+    !sidebarOpen
+      ? null
+      : sidebarBody === 'agents'
+        ? 'agents'
+        : sectionView === 'bots'
+          ? 'bots-view'
+          : null
+  )
   const projectsFirst = useAppStore((s) => s.sidebarProjectsFirst)
   const setProjectsFirst = useAppStore((s) => s.setSidebarProjectsFirst)
   const sidebarSectionDragSensors = useSensors(
     useSensor(MouseSensor, { activationConstraint: { distance: 4 } }),
     useSensor(TouchSensor, { activationConstraint: { delay: 200, tolerance: 6 } })
   )
-  const botsShown = sidebarBody !== 'agents' && botsEnabled
+  const botsShown = sectionViewApplies && sectionView !== 'workspaces'
+  const projectsShown = sectionView !== 'bots'
+  const bothShown = botsShown && projectsShown
   // Projects folds only when Bots is shown, so turning bots off always brings the list back.
   const projectsCollapsed = useAppStore(
-    (s) => botsShown && s.collapsedGroups.has(PROJECTS_SECTION_GROUP_KEY)
+    (s) => bothShown && s.collapsedGroups.has(PROJECTS_SECTION_GROUP_KEY)
   )
   const sidebarRef = React.useCallback(
     (node: HTMLDivElement | null) => {
@@ -225,25 +239,27 @@ function Sidebar({
   const botsSection = botsShown ? (
     <SidebarBotsSplit
       key="bots"
-      projectsCollapsed={projectsCollapsed}
+      projectsCollapsed={projectsCollapsed || !projectsShown}
       projectsFirst={projectsFirst}
     >
       <React.Suspense fallback={null}>
-        <SidebarBotsSection onOpenBot={closeWorkspaceBoard} reorderable />
+        <SidebarBotsSection onOpenBot={closeWorkspaceBoard} reorderable={bothShown} />
       </React.Suspense>
     </SidebarBotsSplit>
   ) : null
   const projectsSection = (
     <React.Fragment key="projects">
-      <SidebarHeader
-        activityInbox={activityInbox}
-        activityBadgeTarget={setAgentBadgeTarget}
-        activityTooltipTarget={setAgentBadgeTooltipTarget}
-        onWorkspaceBoardMenuOpenChange={setWorkspaceBoardMenuOpen}
-        activityOptionsTarget={setAgentOptionsTarget}
-        collapsible={botsShown}
-        projectsCollapseTarget={setProjectsCollapseTarget}
-      />
+      {projectsShown ? (
+        <SidebarHeader
+          activityInbox={activityInbox}
+          activityBadgeTarget={setAgentBadgeTarget}
+          activityTooltipTarget={setAgentBadgeTooltipTarget}
+          onWorkspaceBoardMenuOpenChange={setWorkspaceBoardMenuOpen}
+          activityOptionsTarget={setAgentOptionsTarget}
+          collapsible={bothShown}
+          projectsCollapseTarget={setProjectsCollapseTarget}
+        />
+      ) : null}
       <SeveredTerminalDaemonBanner />
       <StalledTerminalDaemonBanner />
       <React.Suspense
@@ -266,7 +282,7 @@ function Sidebar({
           />
         </ActivityThreadCollapseContext.Provider>
       </React.Suspense>
-      {sidebarBody !== 'agents' && (
+      {sidebarBody !== 'agents' && projectsShown && (
         <>
           {projectsCollapsed ? null : (
             <>
@@ -317,7 +333,7 @@ function Sidebar({
                 modifiers={sidebarSectionDragModifiers}
                 collisionDetection={pointerWithin}
                 onDragEnd={({ active, over }) => {
-                  if (botsShown && over && active.id !== over.id) {
+                  if (bothShown && over && active.id !== over.id) {
                     setProjectsFirst(!projectsFirst)
                   }
                 }}
@@ -325,6 +341,7 @@ function Sidebar({
                 <SidebarContentViewport>
                   {/* The inbox lists only what needs you; workspace search stays with Workspaces. */}
                   {activityInbox && sidebarBody === 'agents' ? null : <SidebarNav />}
+                  {sectionViewApplies ? <SidebarSectionViewSwitcher /> : null}
                   {projectsFirst ? [projectsSection, botsSection] : [botsSection, projectsSection]}
                 </SidebarContentViewport>
                 <SidebarSectionDragOverlay sidebarStyle={leftSidebarStyle} />

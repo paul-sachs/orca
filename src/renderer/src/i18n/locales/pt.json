@@ -767,6 +767,10 @@
       "unreadTab": "Aba não lida",
       "working": "Trabalhando"
     },
+    "sectionView": {
+      "all": "Tudo",
+      "label": "Visualização da barra lateral"
+    },
     "botsSplit": {
       "resize": "Redimensionar bots e projetos"
     }
@@ -27101,6 +27105,7 @@
       "3e3a2d18d4": "Maximizar Painel do Espaço de Trabalho Flutuante",
       "746ff0c872": "Minimizar Painel do Espaço de Trabalho Flutuante",
       "437260810f": "Alternar Espaços de Trabalho em Repouso",
+      "sidebarSectionViewCycle": "Alternar visualização da barra lateral",
       "3acf4e9eb1": "Pesquisar Configurações",
       "5c1a9f83e0": "Abrir plugins",
       "da4e681113": "Mostrar Busca",

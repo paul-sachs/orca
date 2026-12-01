@@ -1,6 +1,7 @@
 import type { RetainedUpdateTarget } from './retained-update-target'
 import type { StatusBarUsageFormat } from '../../../../../shared/status-bar/status-bar-usage-format'
 import type { PersistedUIState } from '../../../../../shared/orca-profiles/persisted-ui-state-types'
+import type { SidebarSectionView } from '../../../../../shared/sidebar-section-view'
 import type { BrowserDevToolsDockLayout } from '../../../../../shared/browser/devtools/browser-devtools-dock'
 import type {
   ActivityGroupBy,
@@ -133,6 +134,8 @@ export type UISlicePreferences = {
   setSidebarBotsHeight: (height: number | null) => void
   sidebarProjectsFirst: boolean
   setSidebarProjectsFirst: (projectsFirst: boolean) => void
+  sidebarSectionView: SidebarSectionView
+  setSidebarSectionView: (view: SidebarSectionView) => void
   syncTaskStatusFromWorkspaceBoard: boolean
   setSyncTaskStatusFromWorkspaceBoard: (enabled: boolean) => void
   /** Transient: the in-window Agent Dashboard companion drawer is open. Not persisted. */

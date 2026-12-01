@@ -306,6 +306,10 @@
       "workspaceUnread": "Bu çalışma alanında okunmamış öğe var",
       "unreadTab": "Okunmamış sekme"
     },
+    "sectionView": {
+      "all": "Tümü",
+      "label": "Kenar çubuğu görünümü"
+    },
     "botsSplit": {
       "resize": "Botlar ve projeler bölümlerini yeniden boyutlandır"
     },
@@ -26722,6 +26726,7 @@
       "3e3a2d18d4": "Yüzen çalışma alanı panelini büyüt",
       "746ff0c872": "Yüzen çalışma alanı panelini küçült",
       "437260810f": "Uyuyan çalışma alanlarını göster/gizle",
+      "sidebarSectionViewCycle": "Kenar çubuğu görünümünü değiştir",
       "3acf4e9eb1": "Ayarlar bölümünde ara",
       "5c1a9f83e0": "Eklentileri Aç",
       "da4e681113": "Arama bölümünü göster",

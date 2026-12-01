@@ -51,6 +51,7 @@ export type KeybindingActionId =
   | 'sidebar.checks.toggle'
   | 'sidebar.ports.toggle'
   | 'sidebar.sleepingWorkspaces.toggle'
+  | 'sidebar.sectionView.cycle'
   | 'sidebar.childWorkspaces.toggle'
   | 'sidebar.projects.toggleCollapse'
   | 'sidebar.focusWorktreeList'

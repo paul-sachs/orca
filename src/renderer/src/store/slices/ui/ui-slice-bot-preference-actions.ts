@@ -36,6 +36,11 @@ export function createUiBotPreferenceActions(set: UISliceSet, get: UISliceGet): 
     setSidebarProjectsFirst: (sidebarProjectsFirst) => {
       set({ sidebarProjectsFirst })
       window.api.ui.set({ sidebarProjectsFirst }).catch(console.error)
+    },
+    sidebarSectionView: 'all',
+    setSidebarSectionView: (sidebarSectionView) => {
+      set({ sidebarSectionView })
+      window.api.ui.set({ sidebarSectionView }).catch(console.error)
     }
   }
 }

@@ -24966,6 +24966,10 @@
     "botsSplit": {
       "resize": "Redimensionner les bots et les projets"
     },
+    "sectionView": {
+      "all": "Tout",
+      "label": "Vue de la barre latérale"
+    },
     "projectsSection": {
       "collapse": "Réduire {{title}}",
       "expand": "Développer {{title}}"
@@ -27091,6 +27095,7 @@
       "3e3a2d18d4": "Agrandir le panneau de l'espace de travail flottant",
       "746ff0c872": "Réduire le panneau de l'espace de travail flottant",
       "437260810f": "Afficher/masquer les espaces de travail en veille",
+      "sidebarSectionViewCycle": "Changer la vue de la barre latérale",
       "3acf4e9eb1": "Rechercher dans les paramètres",
       "5c1a9f83e0": "Ouvrir les plugins",
       "da4e681113": "Afficher la recherche",

@@ -107,8 +107,9 @@ export function setBotSidebarSearchHasQuery(hasQuery: boolean): void {
 }
 
 /**
- * Whether Cmd+K may reveal this entry: the sidebar shows an unfolded Bots section, the entry is listed under
- * the current view options, and the sidebar's own search isn't showing results. When false, nothing changes.
+ * Whether Cmd+K may reveal this entry: the sidebar shows an unfolded Bots section (the Workspaces view hides
+ * it, like a fold), the entry is listed under the current view options, and the sidebar's own search isn't
+ * showing results. When false, nothing changes.
  */
 export function canRevealBotSidebarEntry(entry: {
   kind: 'bot' | 'group'
@@ -119,6 +120,7 @@ export function canRevealBotSidebarEntry(entry: {
     state.sidebarOpen &&
     !state.collapsedGroups.has(BOTS_GROUP_KEY) &&
     (state.sidebarBody ?? 'workspaces') !== 'agents' &&
+    state.sidebarSectionView !== 'workspaces' &&
     readBotsEnabled() &&
     !(entry.kind === 'bot' && entry.paused && state.botSidebarView.hidePausedBots) &&
     !sidebarSearchHasQuery

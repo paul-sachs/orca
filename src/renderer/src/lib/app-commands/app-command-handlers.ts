@@ -8,6 +8,7 @@ import { readSidebarRevealTarget } from '@/components/sidebar/sidebar-reveal-tar
 import { workspaceRenameUnsupportedReason } from './workspace-rename-target'
 import { requestVirtualizedScrollAnchorRecord } from '@/lib/list-interaction/virtualized-scrolling/requestVirtualizedScrollAnchorRecord'
 import { setShowSleepingWorkspacesKeepingActiveRow } from '@/components/sidebar/worktree-list/controls/sleeping-workspaces-visibility'
+import { createSidebarSectionViewCycleHandler } from './sidebar-section-view-command'
 import { showTerminalShortcutCaptureNotification } from '@/lib/notifications/terminal-shortcut-capture-notification'
 import { canNavigateWorktreeHistory } from '../../app-shell/chrome/titlebar-worktree-history-controls'
 import { TOGGLE_WORKSPACE_BOARD_EVENT } from '../../components/sidebar/workspace-board/surface/useWorkspaceBoardPanel'
@@ -170,6 +171,10 @@ export function createAppCommandHandlers(
             store.setSidebarOpen(true)
           }
         })
+    ],
+    [
+      'sidebar.sectionView.cycle',
+      createSidebarSectionViewCycleHandler((run) => claim('sidebar.sectionView.cycle', run))
     ],
     [
       'sidebar.childWorkspaces.toggle',
